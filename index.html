@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>She Can Foundation | Empowering Women & Girls</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Switch to dark mode">
+    <i class="fas fa-moon"></i>
+    <span class="toggle-text">Dark</span>
+  </button>
+
+  <main class="container">
+    
+    <header class="header">
+      <div class="logo-wrapper">
+        <img src="logo.png" alt="She Can Foundation Logo" class="logo-image">
+        <h1 class="ngo-name">She Can Foundation</h1>
+      </div>
+      <p class="tagline">Empower. Educate. Elevate.</p>
+    </header>
+
+    <section class="hero">
+      <h2 class="main-heading">She Can Change <span class="highlight">Everything</span></h2>
+      <div class="heading-underline"></div>
+      <p class="hero-sub">Building a world where every girl and woman reaches her fullest potential.</p>
+    </section>
+
+    <div class="content-grid">
+      <!-- Image Block -->
+      <div class="image-block">
+        <div class="image-frame">
+          <img src="https://images.pexels.com/photos/6646862/pexels-photo-6646862.jpeg?auto=compress&cs=tinysrgb&w=800&h=1000&fit=crop" 
+               alt="Women and girls learning together - She Can Foundation" 
+               class="foundation-image"
+               loading="lazy">
+          <div class="image-caption">💜 Together we rise — community learning program</div>
+        </div>
+      </div>
+
+      <div class="about-block">
+        <div class="about-card">
+          <div class="section-badge">Who We Are</div>
+          <h3 class="about-heading">Nurturing Dreams, <br>Building Futures</h3>
+          <p class="about-text">
+            She Can Foundation is a non-profit organization dedicated to empowering women and girls through 
+            education, mentorship, and skill development. Since 2015, we have reached over 10,000+ young women 
+            across urban and rural communities, providing them with the tools they need to become confident leaders, 
+            entrepreneurs, and change-makers.
+          </p>
+          <p class="about-text">
+            Our mission is rooted in the belief that when a woman thrives, entire communities flourish. Through 
+            digital literacy programs, leadership workshops, and mental health support, we create safe spaces 
+            for growth and transformation.
+          </p>
+          <div class="stats-row">
+            <div class="stat">
+              <span class="stat-number">10K+</span>
+              <span class="stat-label">Lives Impacted</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">25+</span>
+              <span class="stat-label">Communities</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">8</span>
+              <span class="stat-label">States Reached</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <button id="impactButton" class="primary-button">
+        <i class="fas fa-hands-helping"></i> Support Her Journey
+        <i class="fas fa-arrow-right button-icon"></i>
+      </button>
+      <p class="button-note">Click to see the impact message ✨</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <i class="fas fa-female"></i>
+            <span>She Can Foundation</span>
+          </div>
+          <p class="footer-tagline">Empowering the next generation of fearless women.</p>
+        </div>
+        <div class="footer-links">
+          <div class="link-group">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+              <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+              <li><a href="#"><i class="fab fa-linkedin-in"></i> LinkedIn</a></li>
+            </ul>
+          </div>
+          <div class="link-group">
+            <h4>Contact</h4>
+            <ul>
+              <li><i class="fas fa-envelope"></i> hello@shecanfoundation.org</li>
+              <li><i class="fas fa-phone-alt"></i> +91- 8283841830</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 She Can Foundation. All rights reserved. | Together we build equality.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function() {
+      const toggleBtn = document.getElementById('darkModeToggle');
+      const body = document.body;
+      const icon = toggleBtn.querySelector('i');
+      const textSpan = toggleBtn.querySelector('.toggle-text');
+
+      if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark');
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+        textSpan.textContent = 'Light';
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        body.classList.toggle('dark');
+        const isDark = body.classList.contains('dark');
+        if (isDark) {
+          icon.classList.remove('fa-moon');
+          icon.classList.add('fa-sun');
+          textSpan.textContent = 'Light';
+          localStorage.setItem('theme', 'dark');
+        } else {
+          icon.classList.remove('fa-sun');
+          icon.classList.add('fa-moon');
+          textSpan.textContent = 'Dark';
+          localStorage.setItem('theme', 'light');
+        }
+      });
+
+      const impactBtn = document.getElementById('impactButton');
+
+      let toastContainer = document.querySelector('.toast-message');
+      if (!toastContainer) {
+        toastContainer = document.createElement('div');
+        toastContainer.className = 'toast-message';
+        document.body.appendChild(toastContainer);
+      }
+
+      function showImpactToast() {
+        const existingToast = document.querySelector('.toast-show');
+        if (existingToast) existingToast.remove();
+        
+        const toast = document.createElement('div');
+        toast.className = 'toast-show';
+        toast.innerHTML = `
+          <i class="fas fa-star-of-life"></i>
+          <span>💪 You're making a difference! Every support helps a girl access education & mentorship. #SheCan</span>
+          <i class="fas fa-times-circle close-toast"></i>
+        `;
+        toastContainer.appendChild(toast);
+        
+        setTimeout(() => {
+          if (toast && toast.parentNode) toast.remove();
+        }, 5000);
+        
+        const closeBtn = toast.querySelector('.close-toast');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', () => toast.remove());
+        }
+        
+        impactBtn.classList.add('btn-click-effect');
+        setTimeout(() => {
+          impactBtn.classList.remove('btn-click-effect');
+        }, 300);
+      }
+      
+      impactBtn.addEventListener('click', showImpactToast);
+      
+      const revealElements = document.querySelectorAll('.content-grid, .cta-section, .hero');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('section-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      
+      revealElements.forEach(el => {
+        el.classList.add('fade-up-init');
+        observer.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>
